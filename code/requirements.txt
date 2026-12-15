@@ -1,0 +1,11 @@
+# 已用 Python 3.12 验证。只需 CPU 即可读取权重并完成训练。
+numpy>=1.26,<3
+pandas>=2,<4
+torch>=2.6,<3
+rdkit>=2024.9
+mmpdb==3.1.6
+# mmpdb 的命令行和数据库接口
+click>=8.1,<9
+peewee>=3.17,<5
+# 结果图
+matplotlib>=3.8
