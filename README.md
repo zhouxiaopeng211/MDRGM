@@ -2,7 +2,7 @@
 
 **Molecular property prediction with molecular difference relation graphs**
 
-[简体中文](README.zh-CN.md) · [Run the experiments](docs/experiments.md) · [Benchmark table](results/benchmarks.csv) · [Ablations](results/README.md)
+[简体中文](README.zh-CN.md) · [Run the experiments](docs/experiments.md) · [Benchmark table](results/benchmarks.csv) · [Ablations](results/README.md) · [MIT License](LICENSE)
 
 Two close neighbours can have similar fingerprint scores and carry very different substitutions. At an **activity cliff**, even a small structural change can accompany a large shift in measured activity. MDRGM asks whether telling the model *what changed* helps it choose which information to take from each neighbour.
 
@@ -49,9 +49,11 @@ The [full table](results/benchmarks.csv) includes kNN, GIN, SchNet, D-MPNN and G
 
 ## Quick start
 
-Use Python 3.12 in a fresh environment. From the repository root, install the dependencies and inspect a single example edge locally.
+Use Python 3.12 in a fresh environment. Clone the repository, install the dependencies and inspect a single example edge locally.
 
 ```bash
+git clone https://github.com/zhouxiaopeng211/MDRGM.git
+cd MDRGM
 python -m pip install -r requirements.txt
 python code/run.py inspect --work work/inspect
 ```
@@ -65,6 +67,8 @@ python scripts/moleculenet.py --task ESOL --arms C
 
 The runners download the selected benchmark and frozen GIN weights on first use, verify input hashes and write outputs under `work/`. The reported runs used CUDA. CPU runs can select different checkpoints. See [experiment instructions](docs/experiments.md) for offline inputs, the five-seed commands, split checks, and the single- versus double-cut comparison.
 
-## Sources and permissions
+## License and sources
 
-This project builds on [GSL-MPP](https://github.com/zby961104/GSL-MPP), [pretrain-gnns](https://github.com/snap-stanford/pretrain-gnns), [RDKit](https://github.com/rdkit/rdkit) and [mmpdb](https://github.com/rdkit/mmpdb). [Dataset and checkpoint sources](docs/experiments.md#input-sources) are listed separately. Their respective terms apply. No open-source license has been selected for this repository.
+The original MDRGM source code is available under the [MIT License](LICENSE).
+
+This project builds on [GSL-MPP](https://github.com/zby961104/GSL-MPP), [pretrain-gnns](https://github.com/snap-stanford/pretrain-gnns), [RDKit](https://github.com/rdkit/rdkit) and [mmpdb](https://github.com/rdkit/mmpdb). Third-party software, [datasets and pretrained weights](docs/experiments.md#input-sources) remain subject to their respective terms.

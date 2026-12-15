@@ -2,7 +2,7 @@
 
 **用分子关系图中的结构差异预测分子性质**
 
-[English](README.md) · [实验复现](docs/experiments.md) · [完整对照表](results/benchmarks.csv) · [单切、双切与覆盖率](results/README.md)
+[English](README.md) · [实验复现](docs/experiments.md) · [完整对照表](results/benchmarks.csv) · [单切、双切与覆盖率](results/README.md) · [MIT 许可证](LICENSE)
 
 两个分子都很像待测分子，一个替换了侧链，另一个改变了环上的取代基。只看相似度分数，很难知道它们各自改了哪里。遇到**活性悬崖**时，细小的结构变化还可能伴随很大的活性变化。
 
@@ -53,9 +53,11 @@
 
 ## 从一条边开始运行
 
-建议使用 Python 3.12 和独立环境。在项目根目录依次运行以下两条命令，就可以查看示例分子的指纹差、原片段与替换片段，无需下载整个数据集。
+建议使用 Python 3.12 和独立环境。依次运行以下命令，即可下载代码、安装依赖并查看示例分子的指纹差、原片段与替换片段，无需下载整个数据集。
 
 ```bash
+git clone https://github.com/zhouxiaopeng211/MDRGM.git
+cd MDRGM
 python -m pip install -r requirements.txt
 python code/run.py inspect --work work/inspect
 ```
@@ -69,6 +71,8 @@ python scripts/moleculenet.py --task ESOL --arms C
 
 首次运行会下载并校验所选数据和 GIN 权重。结果保存在本地 `work/` 下。表中神经网络结果使用 CUDA，CPU 复跑时可能选到不同的训练轮次。五种子命令、离线数据文件名、划分校验以及单切与双切对照见[复现实验说明](docs/experiments.md)。
 
-## 来源与使用范围
+## 许可证与来源
 
-项目参考 [GSL-MPP](https://github.com/zby961104/GSL-MPP)，使用 [pretrain-gnns](https://github.com/snap-stanford/pretrain-gnns)、[RDKit](https://github.com/rdkit/rdkit) 和 [mmpdb](https://github.com/rdkit/mmpdb)。[数据集和预训练权重](docs/experiments.md#input-sources)遵循各自的使用条款。本仓库暂未指定开源许可证。
+MDRGM 的原创代码采用 [MIT 许可证](LICENSE)开源。
+
+项目参考 [GSL-MPP](https://github.com/zby961104/GSL-MPP)，使用 [pretrain-gnns](https://github.com/snap-stanford/pretrain-gnns)、[RDKit](https://github.com/rdkit/rdkit) 和 [mmpdb](https://github.com/rdkit/mmpdb)。第三方软件、[数据集和预训练权重](docs/experiments.md#input-sources)遵循各自的使用条款。
